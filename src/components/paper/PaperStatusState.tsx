@@ -55,7 +55,9 @@ async function parseSummarizeResult(
       message:
         response.status === 429
           ? "Too many requests right now."
-          : "The summary service returned an unexpected response.",
+          : response.status === 504
+            ? "The summary request timed out on the server. Please try again."
+            : "The summary service returned an unexpected response.",
     },
   };
 }

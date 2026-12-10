@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { ReadersCard, ReadersCardSkeleton } from "../ReadersCard";
@@ -14,6 +15,7 @@ async function SignupContent({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  await connection();
   const params = await searchParams;
   const nextRaw = Array.isArray(params.next) ? params.next[0] : params.next;
   const nextPath = sanitizeNextPath(nextRaw);

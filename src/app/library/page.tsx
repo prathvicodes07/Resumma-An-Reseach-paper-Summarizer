@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { LibraryClient } from "@/components/library/LibraryClient";
 import { LibraryPageSkeleton } from "@/components/library/LibrarySkeleton";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 async function LibraryFeed() {
+  await connection();
   const supabase = await createClient();
   const {
     data: { user },

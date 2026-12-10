@@ -28,7 +28,10 @@ export type GenerateJsonParams = {
 /** Returns the configured Gemini model ID, defaulting to the current Flash-Lite model. */
 export function getGeminiModel(): string {
   const configured = process.env.GEMINI_MODEL?.trim();
-  return configured && configured.length > 0 ? configured : DEFAULT_GEMINI_MODEL;
+  if (!configured) {
+    return DEFAULT_GEMINI_MODEL;
+  }
+  return configured.replace(/^models\//i, "").toLowerCase().replace(/\s+/g, "-");
 }
 
 function toBase64(bytes: Uint8Array | ArrayBuffer): string {
@@ -68,6 +71,7 @@ export function toGeminiApiError(err: unknown): ApiError {
       message: RATE_LIMIT_MESSAGE,
     };
   }
+  console.error("[gemini] Unexpected error:", err);
   return {
     code: "AI_FAILED",
     message: "The AI service could not process this paper. Please try again.",
